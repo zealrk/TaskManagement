@@ -1,0 +1,32 @@
+<app-header/>
+<main>
+    <ul id="users">
+        <!-- <li *ngFor="let user of users">
+            <app-user (select)="onSelectedUser($event)" [user]="user" />
+        </li> -->
+
+        <!-- another way of using loop in angular -->
+        @for(user of users; track user.id) 
+        {
+            <li><app-user (select)="onSelectedUser($event)" [user]="user" [selected]="user.id === selectUserId"></app-user></li>
+        }
+        
+        <!-- <li><app-user (select)="onSelectedUser($event)" [id]="users[1].id" [avatar]="users[1].avatar" [name]="users[1].name" /></li>
+        <li><app-user (select)="onSelectedUser($event)" [id]="users[2].id" [avatar]="users[2].avatar" [name]="users[2].name" /></li>
+        <li><app-user (select)="onSelectedUser($event)" [id]="users[3].id" [avatar]="users[3].avatar" [name]="users[3].name" /></li> -->
+    </ul>
+    <!-- Id of the selected user is {{id}}. -->
+     
+    @if (selectedUser) 
+    {
+        <p id="fallback"><app-tasks [name]=selectedUser.name [userId]="selectedUser.id"/></p>
+    }
+    @else {
+        <p id="fallback">Click on any user to fetch their information.</p>
+    }
+     
+     <!-- <app-tasks *ngIf="selectedUser; else fallback" [name]="selectedUser!.name"></app-tasks>
+     <ng-template #fallback>
+        <p id="fallback">Click on any user to fetch their information.</p>
+     </ng-template> -->        
+</main>

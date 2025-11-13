@@ -1,0 +1,30 @@
+<section id="tasks">
+    <header>
+        <h2>{{this.name}}'s Tasks</h2>
+        <menu>
+            <button (click)="onTaskAddition()">Add</button>
+        </menu>
+    </header>
+    
+    <ul>
+        @for(task of selectedUsersTask; track task.id)
+        {
+            <li>
+                <app-task [task]="task"/>
+                <!-- <app-task [task]="task" (complete)="onCompleteTask($event)"/> -->
+            </li>
+            <!-- @if(this.userId === task.userId)
+            {
+                <li>
+                    <app-task [task]="task"/>
+                </li>
+            } -->
+        }
+    </ul>
+</section>
+@if(this.isTaskAdditionSelected)
+{
+    <!-- from this (add) is removed because it is not longer used since we are using services now to add data and not the Output parameter -->
+    <!-- <app-new-task (cancel)="onCancelAddTask()" (add)="onAddNewTask($event)" [userId]="userId"></app-new-task> -->
+    <app-new-task (close)="onCloseAddTask()" [userId]="userId"></app-new-task>
+}
